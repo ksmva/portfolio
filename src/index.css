@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#06010F;
+  font-family:'Poppins',sans-serif;
+}
