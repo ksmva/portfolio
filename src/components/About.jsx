@@ -1,69 +1,120 @@
-import { FaReact, FaJs, FaCss3Alt, FaHtml5 } from "react-icons/fa";
-import { SiTailwindcss } from "react-icons/si";
+import { FiCode, FiMonitor, FiZap, FiUser, FiFeather } from 'react-icons/fi'
+import {
+  SiHtml5,
+SiCss,
+  SiJavascript,
+  SiReact,
+  SiGithub,
+  SiFigma,
+  SiReactrouter,
+  SiSwiper,
+} from "react-icons/si";
+import { FaRobot } from "react-icons/fa";
+import { VscCode } from "react-icons/vsc";
 
-function About() {
+import {
+  FaGoogle,
+  FaCode,
+} from "react-icons/fa";
+import { TbBrain } from 'react-icons/tb'
+import { useLanguage } from '../contexts/LanguageContext'
+
+export default function About() {
+  const { t } = useLanguage()
+console.log(t);
+
+  const cards = [
+    { icon: <FiCode />, title: t.about.card1t, desc: t.about.card1d },
+    { icon: <FiMonitor />, title: t.about.card2t, desc: t.about.card2d },
+    { icon: <FiZap />, title: t.about.card3t, desc: t.about.card3d },
+    { icon: <FiUser />, title: t.about.card4t, desc: t.about.card4d },
+  ]
+
+  const technologies = [
+    { icon: <SiHtml5 color="#e34f26" />, label: 'HTML' },
+    { icon: <SiCss color="#2965f1" />, label: 'CSS' },
+    { icon: <SiJavascript color="#f7df1e" />, label: 'JavaScript' },
+    { icon: <SiReact color="#61dafb" />, label: 'React' },
+    { icon: <SiGithub />, label: 'GitHub' },
+    { icon: <SiFigma color="#f24e1e" />, label: 'Figma' },
+    { icon: <VscCode color="#007acc" />, label: 'VS Code' },
+  ]
+
+  const aiTools = [
+    { icon: <FaRobot />, label: 'ChatGPT' },
+{ icon: <FaGoogle color="#8e75f5" />, label: 'Gemini' },
+    { icon: <TbBrain color="#d97757" />, label: 'Claude' },
+   { icon: <SiGithub />, label: 'Copilot' },
+  ]
+
+  // Diqqat: ikonkalar to'g'ri nomlarga mos qilib tuzatildi
+  const libraries = [
+    { icon: <SiReactrouter color="#61dafb" />, label: 'React Router' },
+   { icon: <FaCode color="#5a29e4" />, label: "Axios" },
+    { icon: <FiZap />, label: 'React Hook Form' },
+    { icon: <FiFeather />, label: 'React Icons' },
+    { icon: <FiZap />, label: 'Lucide Icons' },
+    { icon: <SiSwiper color="#6332f6" />, label: 'Swiper.js' },
+  ]
+
   return (
-    <section
-      id="about"
-      className="min-h-screen flex items-center justify-center px-8 py-24"
-    >
-      <div className="max-w-7xl w-full grid lg:grid-cols-2 gap-20 items-center">
-
-        {/* Left */}
-
-        <div className="relative">
-
-          <div className="absolute w-80 h-80 bg-pink-600 blur-[160px] opacity-30 rounded-full"></div>
-
-          <div className="relative bg-white/5 backdrop-blur-xl border border-pink-500/20 rounded-[40px] p-10 shadow-[0_0_40px_rgba(255,0,128,.3)]">
-
-            <h2 className="text-5xl font-black mb-6">
-              About <span className="text-pink-500">Me</span>
+    <section id="about" className="about">
+      <div className="container">
+        <div className="about-grid">
+          <div className="about-intro">
+            <span className="eyebrow">{t.about.eyebrow}</span>
+            <h2 className="section-title">
+              {t.about.title1} <span className="accent-text">{t.about.title2}</span>
             </h2>
-
-            <p className="text-gray-300 leading-8 text-lg">
-              I love creating modern, responsive and beautiful websites using
-              React, JavaScript and Tailwind CSS. I enjoy building smooth user
-              interfaces with creative animations and clean code.
-            </p>
-
-            <button className="mt-8 px-8 py-4 rounded-full bg-gradient-to-r from-pink-500 to-fuchsia-600 hover:scale-110 duration-300 shadow-[0_0_40px_#ff0080] font-bold">
-              Download CV
-            </button>
-
+            <p className="about-desc">{t.about.desc}</p>
           </div>
 
+          <div className="about-cards">
+            {cards.map((c) => (
+              <div className="about-card" key={c.title}>
+                <div className="about-card-icon">{c.icon}</div>
+                <h3>{c.title}</h3>
+                <p>{c.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Right */}
+        <div className="tech-panel">
+          <span className="eyebrow">{t.about.techEyebrow}</span>
 
-        <div className="grid grid-cols-2 gap-6">
-
-          <div className="bg-[#15111f] rounded-3xl p-8 hover:-translate-y-3 duration-500 hover:shadow-[0_0_40px_#ff0080]">
-            <FaReact className="text-6xl text-cyan-400 mb-4" />
-            <h3 className="text-2xl font-bold">React</h3>
+          <p className="tech-group-label">{t.about.techLabel}</p>
+          <div className="tech-row">
+            {technologies.map((item) => (
+              <div className="tech-chip" key={item.label}>
+                <span className="tech-chip-icon">{item.icon}</span>
+                <span>{item.label}</span>
+              </div>
+            ))}
           </div>
 
-          <div className="bg-[#15111f] rounded-3xl p-8 hover:-translate-y-3 duration-500 hover:shadow-[0_0_40px_#ff0080]">
-            <FaJs className="text-6xl text-yellow-400 mb-4" />
-            <h3 className="text-2xl font-bold">JavaScript</h3>
+          <p className="tech-group-label">{t.about.aiLabel}</p>
+          <div className="tech-row">
+            {aiTools.map((item) => (
+              <div className="tech-chip" key={item.label}>
+                <span className="tech-chip-icon">{item.icon}</span>
+                <span>{item.label}</span>
+              </div>
+            ))}
           </div>
-
-          <div className="bg-[#15111f] rounded-3xl p-8 hover:-translate-y-3 duration-500 hover:shadow-[0_0_40px_#ff0080]">
-            <SiTailwindcss className="text-6xl text-cyan-300 mb-4" />
-            <h3 className="text-2xl font-bold">Tailwind CSS</h3>
+         <p className="tech-group-label">
+  {t?.about?.libLabel || "Libraries"}
+</p>
+          <div className="tech-row">
+            {libraries.map((item) => (
+              <div className="tech-chip tech-chip-wide" key={item.label}>
+                <span className="tech-chip-icon">{item.icon}</span>
+                <span>{item.label}</span>
+              </div>
+            ))}
           </div>
-
-          <div className="bg-[#15111f] rounded-3xl p-8 hover:-translate-y-3 duration-500 hover:shadow-[0_0_40px_#ff0080]">
-            <FaHtml5 className="text-6xl text-orange-500 mb-4" />
-            <h3 className="text-2xl font-bold">HTML & CSS</h3>
-          </div>
-
         </div>
-
       </div>
     </section>
-  );
+  )
 }
-
-export default About;

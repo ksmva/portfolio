@@ -1,90 +1,211 @@
-import { FaGithub, FaInstagram, FaTelegramPlane } from "react-icons/fa";
+import { useState } from "react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  User,
+  Send,
+} from "lucide-react";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { useLanguage } from "../contexts/LanguageContext.jsx";
+import "./Contact.css";
 
-function Contact() {
+const TELEGRAM_BOT_TOKEN = import.meta.env.VITE_TELEGRAM_BOT_TOKEN;
+const TELEGRAM_CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID;
+
+export default function ContactSection() {
+  const { t } = useLanguage();
+
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+
+  const [status, setStatus] = useState("idle");
+
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!form.name || !form.email || !form.message) {
+      setStatus("error");
+      return;
+    }
+
+    setStatus("loading");
+
+    const text = `
+👤 Ism: ${form.name}
+📧 Email: ${form.email}
+📞 Telefon: ${form.phone}
+💬 Xabar: ${form.message}
+`;
+
+    try {
+      const res = await fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text,
+          }),
+        }
+      );
+
+      const data = await res.json();
+
+      if (data.ok) {
+        setStatus("success");
+
+        setForm({
+          name: "",
+          email: "",
+          phone: "",
+          message: "",
+        });
+      } else {
+        setStatus("error");
+      }
+    } catch (error) {
+      setStatus("error");
+    }
+  };
+
   return (
-    <section
-      id="contact"
-      className="min-h-screen bg-[#07010E] px-8 py-28"
-    >
-      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
-
-        {/* LEFT */}
-
+    <section className="contact" id="contact">
+      <div className="contact-container">
         <div>
+          <p className="contact-title">{t.contact.eyebrow.toUpperCase()}</p>
 
-          <p className="uppercase tracking-[6px] text-pink-500">
-            Contact Me
-          </p>
+          <h2 className="contact-heading">
+            {t.contact.title1} {t.contact.title2} <span>{t.contact.title3}</span> {t.contact.title4}
+          </h2>
 
-          <h1 className="text-6xl font-black mt-3">
-            Let's Build Something Amazing 🚀
-          </h1>
+          <div className="contact-info">
+            <div className="contact-item">
+              <MapPin className="contact-icon" />
+              <span>{t.contact.location}</span>
+            </div>
 
-          <p className="text-gray-400 mt-8 leading-8">
-            Have an idea or project? Send me a message and let's create
-            something beautiful together.
-          </p>
+            <div className="contact-item">
+              <Phone className="contact-icon" />
+              <span>+998 90 037 44 46</span>
+            </div>
 
-          <div className="flex gap-6 mt-12">
-
-            <a
-               target="_blank" href="https://github.com/ksmva"
-              className="w-14 h-14 rounded-full bg-[#141020] flex justify-center items-center text-2xl hover:bg-pink-600 duration-300 hover:scale-110"
-            >
-              <FaGithub />
-            </a>
-
-            <a
-              target="_blank"  href="https://www.instagram.com/ksmmva7?igsh=cWI4NDVjcHg5cXls&utm_source=qr"
-              className="w-14 h-14 rounded-full bg-[#141020] flex justify-center items-center text-2xl hover:bg-pink-600 duration-300 hover:scale-110"
-            >
-              <FaInstagram />
-            </a>
-
-            <a
-              target="_blank"  href="https://t.me/ksmmvam"
-              className="w-14 h-14 rounded-full bg-[#141020] flex justify-center items-center text-2xl hover:bg-pink-600 duration-300 hover:scale-110"
-            >
-              <FaTelegramPlane />
-            </a>
-
+            <div className="contact-item">
+              <Mail className="contact-icon" />
+              <span>muslimakasimova512@gmail.com</span>
+            </div>
           </div>
 
+          <div className="social-icons">
+            <a
+              href="https://github.com/ksmva"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaGithub size={22} />
+            </a>
+
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaLinkedin size={22} />
+            </a>
+
+            <a
+              href="https://t.me/ksmmvam"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Send size={22} />
+            </a>
+
+            <a
+              href="https://www.instagram.com/ksmmva7?igsh=cWI4NDVjcHg5cXls&utm_source=qr"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <FaInstagram size={22} />
+            </a>
+          </div>
         </div>
 
-        {/* RIGHT */}
+        <form onSubmit={handleSubmit} className="contact-form">
+          <div className="input-grid">
+            <div className="input-box">
+              <User size={18} />
+              <input
+                type="text"
+                name="name"
+                placeholder={t.contact.name}
+                value={form.name}
+                onChange={handleChange}
+              />
+            </div>
 
-        <form className="bg-[#141020] border border-pink-500/20 rounded-[40px] p-10 shadow-[0_0_40px_rgba(255,0,128,.15)]">
+            <div className="input-box">
+              <Mail size={18} />
+              <input
+                type="email"
+                name="email"
+                placeholder={t.contact.email}
+                value={form.email}
+                onChange={handleChange}
+              />
+            </div>
+          </div>
 
-          <input
-            type="text"
-            placeholder="Your Name"
-            className="w-full bg-[#1c152a] rounded-xl p-4 outline-none border border-transparent focus:border-pink-500 mb-5"
-          />
+          <div className="input-box">
+            <Phone size={18} />
 
-          <input
-            type="email"
-            placeholder="Your Email"
-            className="w-full bg-[#1c152a] rounded-xl p-4 outline-none border border-transparent focus:border-pink-500 mb-5"
-          />
+            <input
+              type="text"
+              name="phone"
+              placeholder={t.contact.phone}
+              value={form.phone}
+              onChange={handleChange}
+            />
+          </div>
 
-          <textarea
-            rows="6"
-            placeholder="Your Message"
-            className="w-full bg-[#1c152a] rounded-xl p-4 outline-none border border-transparent focus:border-pink-500 resize-none mb-6"
-          ></textarea>
+          <div className="input-box">
+            <textarea
+              rows="5"
+              name="message"
+              placeholder={t.contact.message}
+              value={form.message}
+              onChange={handleChange}
+            />
+          </div>
 
-          <button
-            className="w-full rounded-xl bg-gradient-to-r from-pink-500 to-fuchsia-600 py-4 font-bold text-lg hover:scale-[1.02] duration-300 shadow-[0_0_30px_#ff0080]"
-          >
-            Send Message
+          <button className="send-btn" type="submit" disabled={status === "loading"}>
+            {status === "loading" ? t.contact.sending : t.contact.send}
+            <Send size={18} />
           </button>
 
-        </form>
+          {status === "success" && (
+            <p className="success">{t.contact.success}</p>
+          )}
 
+          {status === "error" && (
+            <p className="error">{t.contact.error}</p>
+          )}
+        </form>
       </div>
     </section>
   );
 }
-
-export default Contact;

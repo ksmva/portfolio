@@ -1,21 +1,29 @@
-function Footer() {
+import { FiArrowUp } from 'react-icons/fi'
+import { useLanguage } from '../contexts/LanguageContext.jsx'
+
+export default function Footer() {
+  const { t } = useLanguage()
+  const year = new Date().getFullYear()
+
   return (
-    <footer className="border-t border-pink-500/10 bg-[#05010D] py-8">
-
-      <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-5">
-
-        <h2 className="text-3xl font-black bg-gradient-to-r from-pink-500 to-fuchsia-400 bg-clip-text text-transparent">
-          MUSLIMA
-        </h2>
-
-        <p className="text-gray-400 text-center">
-          © 2026 Muslima Kasimova. All Rights Reserved.
-        </p>
-
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <a
+          href="#home"
+          className="logo logo-small"
+          onClick={(e) => { e.preventDefault(); document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }) }}
+        >
+          k
+        </a>
+        <p>© {year} Kasimova Muslima Dilmurodovna. {t.footer.rights}</p>
+        <button
+          className="back-to-top"
+          aria-label="Back to top"
+          onClick={() => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })}
+        >
+          <FiArrowUp />
+        </button>
       </div>
-
     </footer>
-  );
+  )
 }
-
-export default Footer;
