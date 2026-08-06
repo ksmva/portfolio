@@ -128,7 +128,7 @@ export default function ContactSection() {
             </a>
 
             <a
-              href="https://t.me/ksmmvam"
+              href="https://t.me/kasimovambot"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -136,7 +136,7 @@ export default function ContactSection() {
             </a>
 
             <a
-              href="https://www.instagram.com/ksmmva7?igsh=cWI4NDVjcHg5cXls&utm_source=qr"
+              href="https://www.instagram.com/dlmmrdvna_?igsh=MXQ1bHRrZG04ZXlhNQ%3D%3D&utm_source=qr"
               target="_blank"
               rel="noopener noreferrer"
             >
