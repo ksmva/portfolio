@@ -5,17 +5,29 @@
   transition: background 0.35s ease, color 0.35s ease;
 }
 
-.contact-container {
+.contact-wrapper {
+  position: relative;
+  overflow: hidden;
   max-width: 1160px;
   margin: 0 auto;
-  padding: 0 24px;
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 50px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 22px;
+}
+
+.contact-container {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 50px;
   padding: 48px;
+}
+
+.contact-container > div,
+.contact-form {
+  position: relative;
+  z-index: 1;
 }
 
 .contact-title {

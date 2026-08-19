@@ -1,7 +1,8 @@
-import { FiCode, FiMonitor, FiZap, FiUser, FiFeather } from 'react-icons/fi'
+import { useState } from 'react'
+import { FiCode, FiMonitor, FiZap, FiUser, FiFeather, FiAward, FiX, FiDownload, FiExternalLink } from 'react-icons/fi'
 import {
   SiHtml5,
-SiCss,
+  SiCss,
   SiJavascript,
   SiReact,
   SiGithub,
@@ -9,25 +10,22 @@ SiCss,
   SiReactrouter,
   SiSwiper,
 } from "react-icons/si";
-import { FaRobot } from "react-icons/fa";
+import { FaRobot, FaGoogle, FaCode } from "react-icons/fa";
 import { VscCode } from "react-icons/vsc";
-
-import {
-  FaGoogle,
-  FaCode,
-} from "react-icons/fa";
 import { TbBrain } from 'react-icons/tb'
 import { useLanguage } from '../contexts/LanguageContext'
+import StarField from './StarField'
 
 export default function About() {
-  const { t } = useLanguage()
-console.log(t);
+  const { t, lang } = useLanguage()
+  const [showCertModal, setShowCertModal] = useState(false)
 
   const cards = [
     { icon: <FiCode />, title: t.about.card1t, desc: t.about.card1d },
     { icon: <FiMonitor />, title: t.about.card2t, desc: t.about.card2d },
     { icon: <FiZap />, title: t.about.card3t, desc: t.about.card3d },
     { icon: <FiUser />, title: t.about.card4t, desc: t.about.card4d },
+    { icon: <FiAward />, title: t.about.card5t, desc: t.about.card5d, isCert: true },
   ]
 
   const technologies = [
@@ -42,15 +40,14 @@ console.log(t);
 
   const aiTools = [
     { icon: <FaRobot />, label: 'ChatGPT' },
-{ icon: <FaGoogle color="#8e75f5" />, label: 'Gemini' },
+    { icon: <FaGoogle color="#8e75f5" />, label: 'Gemini' },
     { icon: <TbBrain color="#d97757" />, label: 'Claude' },
-   { icon: <SiGithub />, label: 'Copilot' },
+    { icon: <SiGithub />, label: 'Copilot' },
   ]
 
-  // Diqqat: ikonkalar to'g'ri nomlarga mos qilib tuzatildi
   const libraries = [
     { icon: <SiReactrouter color="#61dafb" />, label: 'React Router' },
-   { icon: <FaCode color="#5a29e4" />, label: "Axios" },
+    { icon: <FaCode color="#5a29e4" />, label: "Axios" },
     { icon: <FiZap />, label: 'React Hook Form' },
     { icon: <FiFeather />, label: 'React Icons' },
     { icon: <FiZap />, label: 'Lucide Icons' },
@@ -71,50 +68,113 @@ console.log(t);
 
           <div className="about-cards">
             {cards.map((c) => (
-              <div className="about-card" key={c.title}>
+              <div
+                className={`about-card ${c.isCert ? 'about-card-cert' : ''}`}
+                key={c.title}
+                onClick={() => c.isCert && setShowCertModal(true)}
+              >
+                <StarField count={18} />
                 <div className="about-card-icon">{c.icon}</div>
                 <h3>{c.title}</h3>
                 <p>{c.desc}</p>
+                {c.isCert && (
+                  <span className="cert-badge-hint">
+                    {lang === 'uz' ? "Ko'rish" : lang === 'ru' ? 'Открыть' : 'View'}
+                  </span>
+                )}
               </div>
             ))}
           </div>
         </div>
 
         <div className="tech-panel">
-          <span className="eyebrow">{t.about.techEyebrow}</span>
-
-          <p className="tech-group-label">{t.about.techLabel}</p>
-          <div className="tech-row">
-            {technologies.map((item) => (
-              <div className="tech-chip" key={item.label}>
-                <span className="tech-chip-icon">{item.icon}</span>
-                <span>{item.label}</span>
-              </div>
+          <div className="tech-stars-container">
+            {Array.from({ length: 50 }).map((_, i) => (
+              <span
+                key={i}
+                className="tech-star"
+                style={{
+                  top: `${(i * 19 + 5) % 92}%`,
+                  left: `${(i * 29 + 7) % 96}%`,
+                  animationDelay: `${(i % 7) * 0.5}s`,
+                  animationDuration: `${2 + (i % 5) * 0.7}s`,
+                  width: i % 4 === 0 ? '2.5px' : i % 2 === 0 ? '1.8px' : '1px',
+                  height: i % 4 === 0 ? '2.5px' : i % 2 === 0 ? '1.8px' : '1px',
+                }}
+              />
             ))}
           </div>
 
-          <p className="tech-group-label">{t.about.aiLabel}</p>
-          <div className="tech-row">
-            {aiTools.map((item) => (
-              <div className="tech-chip" key={item.label}>
-                <span className="tech-chip-icon">{item.icon}</span>
-                <span>{item.label}</span>
-              </div>
-            ))}
-          </div>
-         <p className="tech-group-label">
-  {t?.about?.libLabel || "Libraries"}
-</p>
-          <div className="tech-row">
-            {libraries.map((item) => (
-              <div className="tech-chip tech-chip-wide" key={item.label}>
-                <span className="tech-chip-icon">{item.icon}</span>
-                <span>{item.label}</span>
-              </div>
-            ))}
+          <div className="tech-panel-content">
+            <span className="eyebrow">{t.about.techEyebrow}</span>
+
+            <p className="tech-group-label">{t.about.techLabel}</p>
+            <div className="tech-row">
+              {technologies.map((item) => (
+                <div className="tech-chip" key={item.label}>
+                  <span className="tech-chip-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <p className="tech-group-label">{t.about.aiLabel}</p>
+            <div className="tech-row">
+              {aiTools.map((item) => (
+                <div className="tech-chip" key={item.label}>
+                  <span className="tech-chip-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+            <p className="tech-group-label">
+              {t?.about?.libLabel || "Libraries"}
+            </p>
+            <div className="tech-row">
+              {libraries.map((item) => (
+                <div className="tech-chip tech-chip-wide" key={item.label}>
+                  <span className="tech-chip-icon">{item.icon}</span>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
+
+      {showCertModal && (
+        <div className="cert-modal-overlay" onClick={() => setShowCertModal(false)}>
+          <div className="cert-modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="cert-modal-header">
+              <div className="cert-modal-title">
+                <FiAward className="cert-modal-award-icon" />
+                <div>
+                  <h3>Mars Hackathon Sertifikati</h3>
+                  <p className="cert-modal-sub">Kasimova Muslima · 16.08.2026</p>
+                </div>
+              </div>
+              <button className="cert-modal-close" onClick={() => setShowCertModal(false)} aria-label="Close modal">
+                <FiX />
+              </button>
+            </div>
+            <div className="cert-modal-body">
+              <iframe
+                src="/certificate.pdf#toolbar=0"
+                title="Certificate PDF"
+                className="cert-iframe"
+              />
+            </div>
+            <div className="cert-modal-footer">
+              <a href="/certificate.pdf" download="Kasimova_Muslima_Sertifikat.pdf" className="btn btn-primary">
+                <FiDownload /> {lang === 'uz' ? 'Yuklab olish' : lang === 'ru' ? 'Скачать' : 'Download PDF'}
+              </a>
+              <a href="/certificate.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                <FiExternalLink /> {lang === 'uz' ? "Yangi oynada ochish" : lang === 'ru' ? 'Открыть в новой вкладке' : 'Open in New Tab'}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }

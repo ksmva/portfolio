@@ -1,5 +1,6 @@
-import { FiExternalLink, FiCloud, FiBookOpen, FiBox } from 'react-icons/fi'
+import { FiExternalLink, FiCloud, FiBookOpen, FiMoon } from 'react-icons/fi'
 import { useLanguage } from '../contexts/LanguageContext.jsx'
+import StarField from './StarField'
 
 export default function Projects() {
   const { t } = useLanguage()
@@ -45,17 +46,27 @@ export default function Projects() {
       icon: <FiBookOpen />,
     },
     {
-      id: 'soon',
-      title: t.projects.soonT,
-      desc: t.projects.soonD,
-      tags: [],
-      link: null,
+      id: 'islam',
+      title: t.projects.islamicT,
+      desc: t.projects.islamicD,
+      tags: ['React', 'TailwindCss', 'Js'],
+      link: 'https://islamic-drab.vercel.app/',
       preview: (
-        <div className="preview-soon">
-          <FiBox size={48} />
+        <div className="preview-islamic">
+          <div className="preview-islamic-top">
+            <span className="preview-islamic-title">Prayer Times & Quran</span>
+            <FiMoon size={20} className="preview-islamic-icon" />
+          </div>
+          <div className="preview-islamic-times">
+            {['Fajr 04:30', 'Dhuhr 12:30', 'Asr 16:45', 'Maghrib 19:15'].map((item, idx) => (
+              <span key={item} className={`preview-islamic-time ${idx === 0 ? 'active' : ''}`}>
+                {item}
+              </span>
+            ))}
+          </div>
         </div>
       ),
-      icon: <FiBox />,
+      icon: <FiMoon />,
     },
   ]
 
@@ -70,6 +81,7 @@ export default function Projects() {
         <div className="project-grid">
           {projects.map((p) => (
             <article className="project-card" key={p.id}>
+              <StarField count={22} />
               <div className="project-preview">
                 {p.preview}
               </div>
