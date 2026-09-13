@@ -53,7 +53,7 @@ export default function Header() {
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
         <a href="#home" className="logo" onClick={(e) => { e.preventDefault(); handleNavClick('home') }}>
-          k
+          <img src="/logo.png" alt="K Logo" />
         </a>
 
         <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>

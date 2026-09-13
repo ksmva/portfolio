@@ -1,19 +1,19 @@
 :root {
-  /* Dark theme (default) */
-  --bg: #05080a;
-  --bg-elevated: #0a1210;
-  --bg-card: #0c1614;
-  --bg-card-hover: #0f1c19;
-  --border: rgba(52, 211, 153, 0.14);
-  --border-strong: rgba(52, 211, 153, 0.32);
-  --text-primary: #eaf5f0;
-  --text-secondary: #9fb3ac;
-  --text-muted: #6b8079;
-  --accent: #34d399;
-  --accent-strong: #10b981;
-  --accent-soft: rgba(52, 211, 153, 0.1);
-  --accent-glow: rgba(52, 211, 153, 0.35);
-  --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  /* Dark theme (Mahogany, Maroon, Vermillon & Carmine Red palette) */
+  --bg: #090203;                           /* Darkest Mahogany base */
+  --bg-elevated: #120406;                  /* Deep Mahogany #4A0100 tint */
+  --bg-card: #170507;                      /* Rich Mahogany card background */
+  --bg-card-hover: #22080b;                /* Mahogany hover */
+  --border: rgba(126, 25, 27, 0.4);        /* Vermillon #7E191B border */
+  --border-strong: #7E191B;                /* Vermillon #7E191B strong border */
+  --text-primary: #fce8ea;
+  --text-secondary: #dca7ad;
+  --text-muted: #a67278;
+  --accent: #e63956;                      /* Carmine Red vibrant accent */
+  --accent-strong: #960018;               /* Carmine #960018 & Maroon #800000 */
+  --accent-soft: rgba(150, 0, 24, 0.15);  /* Carmine #960018 soft fill */
+  --accent-glow: rgba(230, 57, 86, 0.38); /* Carmine Red glow */
+  --shadow: 0 20px 60px rgba(10, 2, 3, 0.65);
 
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -26,20 +26,20 @@
 }
 
 [data-theme='light'] {
-  --bg: #f5faf8;
+  --bg: #fff5f6;
   --bg-elevated: #ffffff;
   --bg-card: #ffffff;
-  --bg-card-hover: #eef7f3;
-  --border: rgba(5, 20, 15, 0.09);
-  --border-strong: rgba(16, 185, 129, 0.35);
-  --text-primary: #0b1512;
-  --text-secondary: #47615a;
-  --text-muted: #7c948d;
-  --accent: #0ea472;
-  --accent-strong: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.08);
-  --accent-glow: rgba(16, 185, 129, 0.25);
-  --shadow: 0 20px 60px rgba(16, 40, 32, 0.1);
+  --bg-card-hover: #fdebee;
+  --border: rgba(126, 25, 27, 0.2);
+  --border-strong: rgba(150, 0, 24, 0.45);
+  --text-primary: #1a0305;
+  --text-secondary: #633339;
+  --text-muted: #945d65;
+  --accent: #960018;                      /* Carmine #960018 */
+  --accent-strong: #800000;               /* Maroon #800000 */
+  --accent-soft: rgba(150, 0, 24, 0.08);
+  --accent-glow: rgba(150, 0, 24, 0.25);
+  --shadow: 0 20px 60px rgba(74, 1, 0, 0.12);
 }
 
 * {

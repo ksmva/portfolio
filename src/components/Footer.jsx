@@ -13,7 +13,7 @@ export default function Footer() {
           className="logo logo-small"
           onClick={(e) => { e.preventDefault(); document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }) }}
         >
-          k
+          <img src="/logo.png" alt="K Logo" />
         </a>
         <p>© {year} Kasimova Muslima Dilmurodovna. {t.footer.rights}</p>
         <button

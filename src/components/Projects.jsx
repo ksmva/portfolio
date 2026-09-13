@@ -1,4 +1,4 @@
-import { FiExternalLink, FiCloud, FiBookOpen, FiMoon } from 'react-icons/fi'
+import { FiExternalLink, FiCloud, FiBookOpen, FiMoon, FiGlobe } from 'react-icons/fi'
 import { useLanguage } from '../contexts/LanguageContext.jsx'
 import StarField from './StarField'
 
@@ -67,6 +67,23 @@ export default function Projects() {
         </div>
       ),
       icon: <FiMoon />,
+    },
+    {
+      id: 'zumrut',
+      title: t.projects.zumrutT,
+      desc: t.projects.zumrutD,
+      tags: ['React', 'TailwindCss', 'Js'],
+      link: 'https://zumrut-one.vercel.app/',
+      preview: (
+        <div className="preview-zumrut">
+          <div className="preview-zumrut-top">
+            <span className="preview-zumrut-title">ZUMRUT IT School</span>
+            <FiGlobe size={20} className="preview-zumrut-icon" />
+          </div>
+          <p className="preview-zumrut-text">Premium Zamonaviy Dasturlash Maktabi</p>
+        </div>
+      ),
+      icon: <FiGlobe />,
     },
   ]
 

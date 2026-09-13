@@ -12,13 +12,33 @@ import {
 } from "react-icons/si";
 import { FaRobot, FaGoogle, FaCode } from "react-icons/fa";
 import { VscCode } from "react-icons/vsc";
-import { TbBrain } from 'react-icons/tb'
+import { TbBrain, TbSparkles } from 'react-icons/tb'
 import { useLanguage } from '../contexts/LanguageContext'
 import StarField from './StarField'
 
 export default function About() {
   const { t, lang } = useLanguage()
   const [showCertModal, setShowCertModal] = useState(false)
+  const [activeCertTab, setActiveCertTab] = useState(0)
+
+  const certificates = [
+    {
+      id: 'hackathon',
+      title: 'Mars Hackathon 2026',
+      sub: 'Kasimova Muslima · 16.08.2026',
+      pdf: '/certificate.pdf',
+      downloadName: 'Kasimova_Muslima_Mars_Hackathon_Sertifikat.pdf',
+      issuer: 'Mars IT School'
+    },
+    {
+      id: 'hackerrank',
+      title: 'Frontend Developer (React)',
+      sub: 'Muslima Kasimova · 09.09.2026',
+      pdf: '/hackerrank_react_certificate.pdf',
+      downloadName: 'Kasimova_Muslima_HackerRank_React_Certificate.pdf',
+      issuer: 'HackerRank'
+    }
+  ]
 
   const cards = [
     { icon: <FiCode />, title: t.about.card1t, desc: t.about.card1d },
@@ -43,6 +63,7 @@ export default function About() {
     { icon: <FaGoogle color="#8e75f5" />, label: 'Gemini' },
     { icon: <TbBrain color="#d97757" />, label: 'Claude' },
     { icon: <SiGithub />, label: 'Copilot' },
+    { icon: <TbSparkles color="#e63956" />, label: 'Antigravity AI' },
   ]
 
   const libraries = [
@@ -149,26 +170,50 @@ export default function About() {
               <div className="cert-modal-title">
                 <FiAward className="cert-modal-award-icon" />
                 <div>
-                  <h3>Mars Hackathon Sertifikati</h3>
-                  <p className="cert-modal-sub">Kasimova Muslima · 16.08.2026</p>
+                  <h3>{t.about.card5t}</h3>
+                  <p className="cert-modal-sub">{certificates[activeCertTab].sub}</p>
                 </div>
               </div>
               <button className="cert-modal-close" onClick={() => setShowCertModal(false)} aria-label="Close modal">
                 <FiX />
               </button>
             </div>
+
+            <div className="cert-modal-selector">
+              {certificates.map((cert, idx) => (
+                <button
+                  key={cert.id}
+                  className={`cert-selector-btn ${activeCertTab === idx ? 'active' : ''}`}
+                  onClick={() => setActiveCertTab(idx)}
+                >
+                  <FiAward size={16} />
+                  <span>{cert.title}</span>
+                </button>
+              ))}
+            </div>
+
             <div className="cert-modal-body">
               <iframe
-                src="/certificate.pdf#toolbar=0"
+                key={certificates[activeCertTab].id}
+                src={`${certificates[activeCertTab].pdf}#toolbar=0`}
                 title="Certificate PDF"
                 className="cert-iframe"
               />
             </div>
             <div className="cert-modal-footer">
-              <a href="/certificate.pdf" download="Kasimova_Muslima_Sertifikat.pdf" className="btn btn-primary">
+              <a
+                href={certificates[activeCertTab].pdf}
+                download={certificates[activeCertTab].downloadName}
+                className="btn btn-primary"
+              >
                 <FiDownload /> {lang === 'uz' ? 'Yuklab olish' : lang === 'ru' ? 'Скачать' : 'Download PDF'}
               </a>
-              <a href="/certificate.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+              <a
+                href={certificates[activeCertTab].pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
                 <FiExternalLink /> {lang === 'uz' ? "Yangi oynada ochish" : lang === 'ru' ? 'Открыть в новой вкладке' : 'Open in New Tab'}
               </a>
             </div>
